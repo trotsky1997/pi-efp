@@ -1,0 +1,53 @@
+{
+  "name": "pi-efp",
+  "version": "0.1.0",
+  "description": "Environment Forwarding Protocol bridge between Pi and Mindbox",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "pi-efp": "dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/efp.d.ts",
+      "import": "./dist/efp.js"
+    },
+    "./extension": {
+      "types": "./dist/extension.d.ts",
+      "import": "./dist/extension.js"
+    },
+    "./launcher": {
+      "types": "./dist/launcher.d.ts",
+      "import": "./dist/launcher.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "tsx src/index.ts",
+    "build": "tsup",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --import tsx src/**/*.test.ts",
+    "test:live": "node --test --import tsx test/live/**/*.test.ts",
+    "coverage": "c8 --100 --all --src src --include 'src/**/*.ts' --exclude 'src/**/*.test.ts' --exclude 'src/index.ts' --reporter=text node --test --import tsx src/**/*.test.ts",
+    "prepack": "npm run build"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "typebox": "^1.1.24"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "c8": "^11.0.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.6.0"
+  }
+}
